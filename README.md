@@ -14,11 +14,13 @@ A collection of my web projects, including a stock screening dashboard, a golf r
 
 ![NYSE Factor Radar dashboard](screenshots/nyse-factor-radar.png)
 
-Comparing a large set of securities becomes difficult when the ranking criteria are hidden. This dashboard exposes factor weights and model descriptions alongside a searchable, sortable table.
+I built NYSE Factor Radar to answer a question: Would the same stocks stand out if I put more weight on profitability than on valuation?
+
+Choose a sector, then adjust the Value and Quality sliders to see which companies move up or down in the rankings. The Value factor uses price-to-earnings and price-to-book ratios, while Quality uses return on equity.
 
 **Implementation highlights:** factor scoring and standardization, model presets, adjustable weights, sector filtering, ticker search, and a quote API with a local fallback.
 
-**Demonstrated result:** reviewers can find a company and explore how ranking controls affect the interface. During verification, the hosted app used its local demo feed and displayed a July 3, 2026 snapshot. Treat it as an interface demonstration rather than current market information.
+**About the data:** The demo uses a July 3, 2026 snapshot. Prices and rankings don’t update in real time.
 
 ## Baywatch Golf Range Finder
 

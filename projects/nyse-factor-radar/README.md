@@ -1,17 +1,19 @@
 # NYSE Factor Radar
 
-An interactive factor screening dashboard with model presets, adjustable weights, sector filters, and searchable rankings.
+I built NYSE Factor Radar to answer a question: Would the same stocks stand out if I put more weight on profitability than on valuation?
+
+The dashboard ranks NYSE stocks using seven factors. Value combines price-to-earnings and price-to-book ratios. Quality uses return on equity as a measure of profitability. Changing the weights lets me see how much a company’s ranking depends on the way I screen for stocks.
 
 [Open dashboard](https://aiinnov8er.com/)
 
 ## Two-minute walkthrough
 
-1. Search for `CBL` and inspect the matching company.
-2. Clear the search, then select a sector.
-3. Change the factor model and inspect its formula description.
-4. Adjust weights, change the table sort, and toggle the theme.
+1. Choose **Real Estate** from the sector menu and note the top three companies in the balanced model.
+2. Increase **Value** to 100 and lower **Quality** to 25. Leave the other weights alone.
+3. Reverse those two weights. Which companies still appear in the top three?
+4. Search for one of the original tickers to find its score under the new weights.
 
-The hosted app displayed a local demo feed during verification. Snapshot and fallback values are demonstration data, not a licensed real-time market feed.
+**About the data:** The demo uses a July 3, 2026 snapshot. Prices and rankings don’t update in real time.
 
 ## Local web preview
 
