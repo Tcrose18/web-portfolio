@@ -1,7 +1,166 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Theodore Rose’s project portfolio: a stock screening dashboard, a golf range finder, and a clothing storefront."><title>Theodore Rose | Project Portfolio</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#202a29;font:16px/1.65 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:65px 26px}header{border-bottom:1px solid #d2d6cf;padding-bottom:45px;margin-bottom:45px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#52665c}h1{font:clamp(40px,7vw,76px)/1.08 Georgia,serif;letter-spacing:-.04em;max-width:850px;margin:20px 0}header p{max-width:650px;color:#53605a}a{color:#16583e;text-underline-offset:4px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;padding:38px 0;border-bottom:1px solid #d2d6cf;align-items:center}img{width:100%;border:1px solid #d2d6cf;border-radius:8px;background:white}h2{font:32px/1.2 Georgia,serif;margin:12px 0}article p{color:#53605a}.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px}.note{font-size:13px}footer{padding-top:40px;font-size:14px;color:#53605a}@media(max-width:740px){main{padding-top:36px}article{grid-template-columns:1fr;gap:12px}}
-</style></head><body><main><header><div class="eyebrow">Project portfolio</div><h1>Theodore Rose</h1><p>A collection of my web projects, including a stock screening dashboard, a golf range finder, and a clothing storefront. Each project includes a demo, source code, and project notes.</p><a href="https://github.com/Tcrose18/web-portfolio">Browse the source on GitHub ↗</a></header>
-<article id="nyse-factor-radar"><a href="https://aiinnov8er.com/"><img src="./screenshots/nyse-factor-radar.png" alt="NYSE Factor Radar screening dashboard"></a><div><div class="eyebrow">Featured project · Stock screening</div><h2>NYSE Factor Radar</h2><p>I built NYSE Factor Radar to answer a question: Would the same stocks stand out if I put more weight on profitability than on valuation?</p><p>Choose a sector, then adjust the Value and Quality sliders to see which companies move up or down in the rankings.</p><p class="note">The demo uses a July 3, 2026 snapshot. Prices and rankings don’t update in real time.</p><div class="links"><a href="https://aiinnov8er.com/">Explore dashboard ↗</a><a href="https://github.com/Tcrose18/web-portfolio/tree/main/projects/nyse-factor-radar">How it works</a></div></div></article>
-<article><a href="./baywatch/"><img src="./screenshots/baywatch-golf-ranges.png" alt="Baywatch driving range discovery interface"></a><div><div class="eyebrow">Discovery · Product interface</div><h2>Baywatch Golf Range Finder</h2><p>Compare practice facilities by bay availability, distance, and amenities. Try filters, search, and a schematic map in a standalone preview.</p><p class="note">Fixed sample data; no live availability or location collection.</p><div class="links"><a href="./baywatch/">Try the demo ↗</a><a href="https://github.com/Tcrose18/web-portfolio/tree/main/projects/baywatch-golf-ranges">View project</a></div></div></article>
-<article><a href="https://greenburgh-orchards.kremlindog.chatgpt.site/"><img src="./screenshots/greenburgh-orchards.png" alt="Greenburgh Orchards clothing storefront"></a><div><div class="eyebrow">Commerce · Visual design</div><h2>Greenburgh Orchards</h2><p>An editorial storefront combining seasonal artwork, clothing collections, size selection, and a shopping basket.</p><p class="note">Explore through checkout; no order submission is needed. Payment is arranged separately.</p><div class="links"><a href="https://greenburgh-orchards.kremlindog.chatgpt.site/">Explore storefront ↗</a><a href="https://github.com/Tcrose18/web-portfolio/tree/main/projects/greenburgh-orchards">View project</a></div></div></article>
-<footer>Demo walkthroughs, setup instructions, and verification notes are available in the <a href="https://github.com/Tcrose18/web-portfolio">project repository</a>.</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theodore Rose | Project Portfolio</title>
+  <meta name="description" content="Theodore Rose, economics student at Loyola Marymount University. Explore NYSE Factor Radar, Baywatch Golf Range Finder and Greenburgh Orchards.">
+  <meta name="theme-color" content="#0c2038">
+  <meta property="og:title" content="Theodore Rose | Project Portfolio">
+  <meta property="og:description" content="Explore my projects, starting with NYSE Factor Radar, an interactive stock screener.">
+  <meta property="og:image" content="https://tcrose18.github.io/web-portfolio/screenshots/nyse-factor-radar.png">
+  <meta property="og:image:alt" content="NYSE Factor Radar dashboard with factor weights and ranked stocks">
+  <style>
+    :root{--navy:#0c2038;--text:#122a43;--slate:#405469;--teal:#006b63;--mint:#82ddc6;--line:#ccd7e0;--serif:Georgia,'Times New Roman',serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f8fafc;color:var(--text);font:16px/1.62 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+    .wrap{width:min(1140px,88%);margin:auto}
+    h1,h2,p{margin:0}
+    h1,h2,.monogram{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.04em}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid #338ad3;outline-offset:5px}
+    .link,.button{display:inline-flex;align-items:center;gap:.52em;font-size:14px;line-height:1.45;font-weight:600}
+    .link:hover{text-decoration:underline;text-underline-offset:5px}
+    .arrow{width:15px;height:15px;flex:none}
+    .label{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.16em;line-height:1.5}
+    header{color:white;background:linear-gradient(116deg,#091b31 17%,#102c49 72%,#0d3b49);overflow:hidden}
+    nav,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    nav{min-height:77px;border-bottom:1px solid #ffffff38}
+    .monogram{font-size:30px;letter-spacing:-.08em;color:var(--mint)}
+    .brand .label{padding-left:18px;border-left:1px solid #ffffff50;color:#e3eef8}
+    .intro{position:relative;isolation:isolate;padding:48px 0 60px}
+    .wave{width:80%;height:100%;position:absolute;top:0;right:-13%;z-index:-1;pointer-events:none}
+    h1{font-size:clamp(60px,7vw,94px)}
+    .intro p{font-size:clamp(17px,1.45vw,20px);max-width:590px;line-height:1.55;color:#dce6ef;margin-top:16px;text-wrap:pretty}
+    .featured{display:grid;grid-template-columns: .82fr 1.18fr;align-items:center;gap:5%;padding:54px 0}
+    .tag{color:var(--teal);display:flex;align-items:center;gap:12px}
+    .tag:before{content:"";width:29px;height:2px;background:currentColor}
+    h2{font-size:clamp(31px,3.05vw,42px);margin:14px 0 16px}
+    .featured h2{font-size:clamp(38px,3.75vw,52px)}
+    article p{color:var(--slate);text-wrap:pretty}
+    .actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:22px}
+    .button{padding:13px 19px;border-radius:6px;background:var(--teal);color:white}
+    .button:hover{background:#004f4b}
+    .note{font-size:13px;line-height:1.5;margin-top:16px;color:#53677b}
+    .preview{display:block;overflow:hidden;border-radius:13px;border:1px solid #132a4110;padding:5%;background:#e3eae8}
+    .featured .preview{background:linear-gradient(125deg,#deebf8,#d4ece9)}
+    img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;box-shadow:0 12px 24px -9px #112d4740,0 1px 3px #122a4320}
+    @media(prefers-reduced-motion:no-preference){img{transition:transform .25s ease}.preview:hover img{transform:translateY(-3px)}}
+    .more{display:grid;grid-template-columns:1fr 1fr;gap:5%;border-top:1px solid var(--line);padding:48px 0 56px}
+    .more article{display:flex;flex-direction:column}
+    .more .preview{margin-bottom:25px}
+    .more article+article .preview{background:#eee7df}
+    .more p{margin-bottom:18px}
+    .more .actions{margin-top:auto}
+    .more .actions a:first-child{color:var(--teal)}
+    footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--slate);font-size:14px}
+    @media(max-width:1000px){.wrap{width:91%}.intro p{width:63%}.featured{grid-template-columns:1fr 1.15fr;gap:4%}.wave{right:-23%}.actions{gap:14px}.button{padding:12px 14px}}
+    @media(max-width:820px){.wrap{width:min(88%,640px)}.featured,.more{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding:36px 0}.more{gap:44px}.featured .preview{order:-1}.intro{padding:38px 0 46px}.intro p{width:90%}.wave{opacity:.4;right:-38%}nav{min-height:68px}.featured h2{font-size:clamp(32px,7.8vw,46px)}.actions{gap:12px 20px}.more .preview{margin-bottom:22px}}
+    @media(max-width:520px){.intro p{width:100%;font-size:16px}.intro{padding:32px 0 43px}.wave{top:36%;width:135%;height:79%;right:-57%;opacity:.22}h1{font-size:clamp(38px,11.7vw,58px)}.brand{gap:12px}.brand .label{padding-left:12px;font-size:10px}.label{letter-spacing:.13em}.monogram{font-size:26px}.featured{padding-top:28px}.preview{border-radius:9px}h2{margin:10px 0 13px}.actions{gap:12px 16px}.link,.button{font-size:13px}.button{padding:12px}.more{gap:36px}footer{font-size:13px}}
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="wrap">
+      <nav aria-label="Portfolio">
+        <div class="brand"><span class="monogram" aria-hidden="true">TR</span><span class="label">Project portfolio</span></div>
+        <a class="link" href="https://github.com/Tcrose18/web-portfolio">GitHub <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+      <div class="intro">
+        <svg aria-hidden="true" class="wave" viewBox="0 -45 930 385" preserveAspectRatio="none" fill="none">
+          <defs><linearGradient id="ink"><stop stop-color="#78a8f1" stop-opacity="0"/><stop offset=".38" stop-color="#78a8f1" stop-opacity=".06"/><stop offset=".66" stop-color="#88baff" stop-opacity=".66"/><stop offset="1" stop-color="#76e4c4" stop-opacity=".95"/></linearGradient></defs>
+          <g stroke="url(#ink)" stroke-width="1.1">
+      <path d="M-10 281 C138 320 211 109 357 150 S536 346 710 80 S847 195 952 58"/>
+      <path d="M-10 278 C138 312 211 115 357 152 S536 336 710 82 S847 191 952 60"/>
+      <path d="M-10 274 C138 304 211 122 357 154 S536 326 710 83 S847 186 952 61"/>
+      <path d="M-10 271 C138 296 211 128 357 156 S536 317 710 85 S847 182 952 63"/>
+      <path d="M-10 268 C138 288 211 134 357 157 S536 307 710 87 S847 178 952 64"/>
+      <path d="M-10 265 C138 280 211 141 357 159 S536 297 710 88 S847 174 952 66"/>
+      <path d="M-10 261 C138 272 211 147 357 161 S536 287 710 90 S847 169 952 68"/>
+      <path d="M-10 258 C138 263 211 153 357 163 S536 278 710 92 S847 165 952 69"/>
+      <path d="M-10 255 C138 255 211 160 357 165 S536 268 710 93 S847 161 952 71"/>
+      <path d="M-10 252 C138 247 211 166 357 167 S536 258 710 95 S847 157 952 73"/>
+      <path d="M-10 248 C138 239 211 173 357 168 S536 248 710 97 S847 152 952 74"/>
+      <path d="M-10 245 C138 231 211 179 357 170 S536 239 710 98 S847 148 952 76"/>
+      <path d="M-10 242 C138 223 211 185 357 172 S536 229 710 100 S847 144 952 77"/>
+      <path d="M-10 238 C138 215 211 192 357 174 S536 219 710 102 S847 139 952 79"/>
+      <path d="M-10 235 C138 207 211 198 357 176 S536 209 710 103 S847 135 952 81"/>
+      <path d="M-10 232 C138 199 211 204 357 178 S536 200 710 105 S847 131 952 82"/>
+      <path d="M-10 229 C138 191 211 211 357 179 S536 190 710 107 S847 127 952 84"/>
+      <path d="M-10 225 C138 183 211 217 357 181 S536 180 710 108 S847 122 952 86"/>
+      <path d="M-10 222 C138 175 211 223 357 183 S536 170 710 110 S847 118 952 87"/>
+      <path d="M-10 219 C138 166 211 230 357 185 S536 161 710 112 S847 114 952 89"/>
+      <path d="M-10 216 C138 158 211 236 357 187 S536 151 710 114 S847 110 952 90"/>
+      <path d="M-10 212 C138 150 211 242 357 189 S536 141 710 115 S847 105 952 92"/>
+      <path d="M-10 209 C138 142 211 249 357 190 S536 131 710 117 S847 101 952 94"/>
+      <path d="M-10 206 C138 134 211 255 357 192 S536 122 710 119 S847 97 952 95"/>
+      <path d="M-10 203 C138 126 211 261 357 194 S536 112 710 120 S847 93 952 97"/>
+      <path d="M-10 199 C138 118 211 268 357 196 S536 102 710 122 S847 88 952 99"/>
+      <path d="M-10 196 C138 110 211 274 357 198 S536 92 710 124 S847 84 952 100"/>
+      <path d="M-10 193 C138 102 211 280 357 200 S536 83 710 125 S847 80 952 102"/>
+      <path d="M-10 189 C138 94 211 287 357 201 S536 73 710 127 S847 75 952 103"/>
+      <path d="M-10 186 C138 86 211 293 357 203 S536 63 710 129 S847 71 952 105"/>
+      <path d="M-10 183 C138 78 211 300 357 205 S536 53 710 130 S847 67 952 107"/>
+      <path d="M-10 180 C138 69 211 306 357 207 S536 44 710 132 S847 63 952 108"/>
+      <path d="M-10 176 C138 61 211 312 357 209 S536 34 710 134 S847 58 952 110"/>
+      <path d="M-10 173 C138 53 211 319 357 211 S536 24 710 135 S847 54 952 112"/>
+      <path d="M-10 170 C138 45 211 325 357 212 S536 14 710 137 S847 50 952 113"/>
+      <path d="M-10 167 C138 37 211 331 357 214 S536 5 710 139 S847 46 952 115"/>
+      <path d="M-10 163 C138 29 211 338 357 216 S536 -5 710 140 S847 41 952 116"/>
+      <path d="M-10 160 C138 21 211 344 357 218 S536 -15 710 142 S847 37 952 118"/>
+          </g>
+        </svg>
+        <h1>Theodore Rose</h1>
+        <p>I’m studying economics at Loyola Marymount University. Nearly everything I’ve learned has started with a question, followed by countless hours spent figuring out the answer.</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article id="nyse-factor-radar" class="featured">
+      <div>
+        <div class="label tag">Featured project</div>
+        <h2>NYSE Factor Radar</h2>
+        <p>Would the same stocks catch my attention if I placed more weight on profitability than on valuation? I built this screener to compare stocks across seven factors and see which companies consistently rank well.</p>
+        <div class="actions">
+          <a class="button" href="https://aiinnov8er.com/">Explore dashboard <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="link" href="https://github.com/Tcrose18/web-portfolio/tree/main/projects/nyse-factor-radar">How it works <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <p class="note">July 3, 2026 market snapshot · No live prices</p>
+      </div>
+      <a class="preview" href="https://aiinnov8er.com/" aria-label="Open NYSE Factor Radar">
+        <img src="./screenshots/nyse-factor-radar.png" alt="Stock rankings alongside adjustable factor weights">
+      </a>
+    </article>
+    <div class="more">
+      <article id="baywatch">
+        <a class="preview" href="./baywatch/" aria-label="Open Baywatch Golf Range Finder">
+          <img src="./screenshots/baywatch-golf-ranges.png" alt="Baywatch driving range search and availability filters" loading="lazy">
+        </a>
+        <div class="label tag">Golf</div>
+        <h2>Baywatch Golf Range Finder</h2>
+        <p>Is it worth driving an extra ten minutes if it means spending less time waiting for a bay? Baywatch shows travel times and bay availability side by side. The demo uses sample data.</p>
+        <div class="actions">
+          <a class="link" href="./baywatch/">Find a range <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="link" href="https://github.com/Tcrose18/web-portfolio/tree/main/projects/baywatch-golf-ranges">Project notes <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </article>
+      <article id="greenburgh-orchards">
+        <a class="preview" href="https://greenburgh-orchards.kremlindog.chatgpt.site/" aria-label="Open Greenburgh Orchards">
+          <img src="./screenshots/greenburgh-orchards.png" alt="Greenburgh Orchards storefront featuring a painting of an orchard in autumn" loading="lazy">
+        </a>
+        <div class="label tag">Retail</div>
+        <h2>Greenburgh Orchards</h2>
+        <p>What would an online clothing store look like if the artwork came first? I designed Greenburgh Orchards around the seasons, using details from the landscape in the clothing designs.</p>
+        <div class="actions">
+          <a class="link" href="https://greenburgh-orchards.kremlindog.chatgpt.site/">Visit storefront <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="link" href="https://github.com/Tcrose18/web-portfolio/tree/main/projects/greenburgh-orchards">Project notes <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap"><span>© Theodore Rose</span><a class="link" href="#top">Back to top ↑</a></footer>
+</body>
+</html>

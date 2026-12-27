@@ -1,17 +1,14 @@
 # Greenburgh Orchards
 
-An editorial storefront for a small clothing collection, with product discovery, size selection, a shopping basket, and an order reservation flow.
+[Visit the storefront](https://greenburgh-orchards.kremlindog.chatgpt.site/)
 
-[Open storefront](https://greenburgh-orchards.kremlindog.chatgpt.site/)
+I wanted someone looking through the collection to notice the smaller details in the artwork. One example is the sheep illustration on the Verger Neigeux Tee.
 
-## Two-minute walkthrough
+## Explore the collection
 
-1. Explore the collection or design studies.
-2. Open the Verger Neigeux Tee and select a size.
-3. Add the item to the basket and inspect the subtotal.
-4. Continue to checkout to review the form and order summary.
+Open the Verger Neigeux Tee, choose a size and add it to the basket. You can review the subtotal and order summary at checkout. Pieces marked as design previews aren’t available to order.
 
-Stop before placing an order or subscribing: those actions write to the hosted application. Payment is arranged separately, and preview-only products are labeled as design previews.
+The store accepts real orders and newsletter signups. If you’re just exploring, stop before submitting either form. Payment is arranged separately.
 
 ## Source map
 
@@ -35,8 +32,8 @@ npm ci
 npm run dev
 ```
 
-Build with `npm run build`. The sanitized `.openai/hosting.json` declares local database/storage binding names without linking this copy to a hosted project. Persistent service data and runtime secrets are not included.
+Build with `npm run build`. The local configuration in `.openai/hosting.json` names the storage bindings without connecting to the hosted store.
 
 ## Service configuration
 
-Order and subscription endpoints require initialized D1 tables. Moodboard storage also uses R2. This public source includes schemas and migrations, not customer records or uploaded private content.
+Order and subscription endpoints require initialized D1 tables. Moodboard storage also uses R2. The schemas and migrations are included here. Customer records and uploaded files are private.
